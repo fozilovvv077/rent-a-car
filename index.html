@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fozilov Cars — Rent a Car</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Intro Splash Screen -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="false">
+    <div class="intro-stage">
+      <div class="intro-orbit"></div>
+      <div class="intro-orbit intro-orbit-reverse"></div>
+      <div class="intro-badge" id="introLogoBox">
+        <span class="intro-mark">FC</span>
+        <div class="intro-wordmark">Fozilov Cars</div>
+        <div class="intro-tagline" id="introTagline">GM UZBEKISTAN RENT A CAR</div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <button
+        type="button"
+        class="logo-btn"
+        id="brandLogoBtn"
+        title="Admin panel uchun 2 marta bosing"
+      >
+        <span class="logo-ring"></span>
+        <span class="logo-core">FC</span>
+        <span class="logo-text" id="logoText">Fozilov Cars</span>
+      </button>
+
+      <nav class="nav">
+        <a href="#fleet" id="navFleet">Avtopark</a>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <h1 id="heroTitle">Fozilov Cars — Qulay va ishonchli avtoijara</h1>
+      <p id="heroSubtitle">GM Uzbekistan avtomobillarini 1 soat, 1 kun yoki 1 oyga tezkor rasmiylashtiring.</p>
+    </div>
+  </section>
+
+  <main class="container main-section" id="fleet">
+    <div class="section-header">
+      <h2 id="fleetHeading">Avtopark</h2>
+    </div>
+    <div class="car-grid" id="carGrid"></div>
+  </main>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="bookingModalTitle">Avtomobilni bron qilish</h3>
+        <button type="button" class="close-btn" id="closeBookingModal">&times;</button>
+      </div>
+      <form id="bookingForm" class="modal-body">
+        <div class="booking-car-preview">
+          <img id="bookingCarImg" src="" alt="" />
+          <div>
+            <h4 id="bookingCarName"></h4>
+            <p id="bookingCarSpecs" class="muted"></p>
+          </div>
+        </div>
+
+        <label class="field-label" id="labelTariff">Ijara tarifi</label>
+        <div class="tariff-group" id="bookingTariffGroup">
+          <button type="button" class="tariff-btn active" data-tariff="hour" id="tariffHourBtn">1 soat</button>
+          <button type="button" class="tariff-btn" data-tariff="day" id="tariffDayBtn">1 kun</button>
+          <button type="button" class="tariff-btn" data-tariff="month" id="tariffMonthBtn">1 oy</button>
+        </div>
+
+        <label class="field-label" id="labelDuration">Muddat davomiyligi</label>
+        <div class="stepper">
+          <button type="button" class="stepper-btn" id="decreaseQtyBtn">-</button>
+          <span id="durationDisplay">1 soat</span>
+          <button type="button" class="stepper-btn" id="increaseQtyBtn">+</button>
+        </div>
+
+        <label class="field-label" for="customerName" id="labelCustomerName">Ismingiz</label>
+        <input type="text" id="customerName" class="input" required />
+
+        <label class="field-label" for="customerPhone" id="labelCustomerPhone">Telefon raqamingiz</label>
+        <input type="tel" id="customerPhone" class="input" placeholder="+998 90 123 45 67" required />
+
+        <div class="total-box">
+          <span id="labelTotal">Jami summa:</span>
+          <strong id="bookingTotalPrice">0 UZS</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width" id="confirmBookingBtn">Bronni tasdiqlash</button>
+        <p class="status-msg" id="bookingSuccessMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal" aria-hidden="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="adminLoginTitle">Admin panelga kirish</h3>
+        <button type="button" class="close-btn" id="closeAdminLoginModal">&times;</button>
+      </div>
+      <form id="adminLoginForm" class="modal-body">
+        <label class="field-label" for="adminLoginInput" id="labelLogin">Login</label>
+        <input type="text" id="adminLoginInput" class="input" required />
+
+        <label class="field-label" for="adminPasswordInput" id="labelPassword">Parol</label>
+        <input type="password" id="adminPasswordInput" class="input" required />
+
+        <p class="error-msg" id="adminLoginError"></p>
+        <button type="submit" class="btn btn-primary full-width" id="adminLoginSubmit">Kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-backdrop" id="adminPanelModal" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="adminPanelTitle">Admin panel — Boshqaruv</h3>
+        <button type="button" class="close-btn" id="closeAdminPanelModal">&times;</button>
+      </div>
+      <div class="modal-body admin-layout">
+        <!-- Add / Edit Car Form -->
+        <section class="admin-card">
+          <h4 id="adminCarFormTitle">Yangi mashina qo‘shish / Tahrirlash</h4>
+          <form id="adminCarForm">
+            <input type="hidden" id="editCarId" />
+
+            <label class="field-label" for="carModelInput" id="labelCarModel">Model nomi</label>
+            <input type="text" id="carModelInput" class="input" placeholder="Chevrolet Cobalt" required />
+
+            <div class="two-col">
+              <div>
+                <label class="field-label" for="carFuelInput" id="labelCarFuel">Yoqilg‘i</label>
+                <input type="text" id="carFuelInput" class="input" placeholder="Benzin / Metan" required />
+              </div>
+              <div>
+                <label class="field-label" for="carGearInput" id="labelCarGear">Uzatmalar qutisi</label>
+                <input type="text" id="carGearInput" class="input" placeholder="Avtomat (AT)" required />
+              </div>
+            </div>
+
+            <div class="three-col">
+              <div>
+                <label class="field-label" for="priceHourInput" id="labelPriceHour">1 soat (UZS)</label>
+                <input type="number" id="priceHourInput" class="input" min="1000" step="1000" required />
+              </div>
+              <div>
+                <label class="field-label" for="priceDayInput" id="labelPriceDay">1 kun (UZS)</label>
+                <input type="number" id="priceDayInput" class="input" min="1000" step="1000" required />
+              </div>
+              <div>
+                <label class="field-label" for="priceMonthInput" id="labelPriceMonth">1 oy (UZS)</label>
+                <input type="number" id="priceMonthInput" class="input" min="1000" step="1000" required />
+              </div>
+            </div>
+
+            <label class="field-label" for="carImageFileInput" id="labelUploadFile">Qurilmadan rasm yuklash</label>
+            <input type="file" id="carImageFileInput" class="input" accept="image/*" />
+
+            <label class="field-label" for="carImageUrlInput" id="labelImageUrl">Yoki rasm havolasi (URL)</label>
+            <input type="url" id="carImageUrlInput" class="input" placeholder="https://..." />
+
+            <div class="preview-box">
+              <img id="adminCarImagePreview" src="" alt="Preview" />
+              <span id="previewPlaceholderText" class="muted">Rasm ko‘rinishi</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveCarBtn">Saqlash</button>
+              <button type="button" class="btn btn-outline" id="resetCarFormBtn">Tozalash</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Fleet & Bookings Management -->
+        <section class="admin-side">
+          <div class="admin-card">
+            <h4 id="adminFleetListTitle">Mavjud mashinalar</h4>
+            <div id="adminCarsList" class="admin-list"></div>
+          </div>
+
+          <div class="admin-card">
+            <h4 id="adminBookingsTitle">Bronlar ro‘yxati</h4>
+            <div id="adminBookingsList" class="admin-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./index.js"></script>
+</body>
+</html>
